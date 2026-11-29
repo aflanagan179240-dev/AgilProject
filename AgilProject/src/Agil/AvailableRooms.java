@@ -163,20 +163,28 @@ import javax.swing.JTextField;
 				int date = (Integer) c1.getSelectedItem();
 				String floor = (String) c2.getSelectedItem();
 				String roomType = (String) c3.getSelectedItem();
-				
+				String time = (String)c4.getSelectedItem();
+				int price = calculatedPrice();
 				boolean result = booking.bookRoom(date, floor, roomType);
 					
 				if(result) {
-					
-					JOptionPane.showMessageDialog(this,"Room Booked SuccesFully!");
-				}else {
 					t2.setText("Booked");
+					t3.setText( price+"€");
+					try {
+						new OUTPUT(date,floor,roomType,time,price);
+							JOptionPane.showMessageDialog(this,"Room Booked Successfully! \nRecepit Creatd");	
+						}catch(Exception ex) {
+							JOptionPane.showMessageDialog(this, "Room Booked but error creating Recipt");
+						}
 					
+				}else {
+					
+					t2.setText("not Available");
 					JOptionPane.showMessageDialog(this,"Sorry This room is already booked!" );
 				}
+			}	
 				
-				
-			}  if(target == cancelBooking) {
+			  if(target == cancelBooking) {
 				int date = (Integer) c1.getSelectedItem();
 				String floor = (String) c2.getSelectedItem();
 				String roomType = (String) c3.getSelectedItem();
